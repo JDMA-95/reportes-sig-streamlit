@@ -20,6 +20,18 @@ from .procesamiento import align_crs, aoi_polygon
 
 _MARGEN_ZOOM = 0.15
 
+_ESTILO_MAPA = """
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap">
+<style>
+.leaflet-container, .leaflet-control-layers, .leaflet-popup-content, .leaflet-tooltip {
+    font-family: Barlow, sans-serif; color: #1E2A33;
+}
+.leaflet-control-layers { border-radius: 4px; border: 1px solid #D5DCE0; box-shadow: none; font-size: 13px; }
+.leaflet-popup-content-wrapper { border-radius: 4px; }
+.leaflet-popup-content { font-size: 13px; line-height: 1.45; }
+</style>
+"""
+
 # Capa de referencia visual "Centros poblados (Censo 2025)" del geoserver de
 # IDEP/GeoPerú -- más reciente que la capa de localidades que usa la app
 # (Censo 2017 INEI). Solo overlay WMS (imagen), NO se puede traer como datos
@@ -81,6 +93,9 @@ def _base_folium(aoi, distritos):
     centro = [(miny + maxy) / 2, (minx + maxx) / 2]
 
     m = folium.Map(location=centro, tiles="OpenStreetMap", control_scale=True)
+    # El mapa vive en un iframe y no hereda el tema de la app: misma
+    # tipografía (Barlow) para el control de capas, popups y tooltips.
+    m.get_root().header.add_child(folium.Element(_ESTILO_MAPA))
     folium.TileLayer("Esri.WorldImagery", name="Satélite").add_to(m)
     m.fit_bounds([[miny - my, minx - mx], [maxy + my, maxx + mx]])
 

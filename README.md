@@ -95,10 +95,19 @@ cual), y (c) en Streamlit Cloud, la app tendría que autenticar la descarga
 
 ## 5. Descarga de resultados
 
-**"⬇ Descargar todo (Excel)"** aparece junto al resumen de cruces
+**"Descargar Excel"** aparece junto al resumen de cruces
 ejecutados. Arma un único `.xlsx` en memoria (`core/exportar.py`) con una
 hoja por cada tabla de cada cruce con resultados — reemplaza en espíritu al
 reporte PDF de la versión R (descontinuado, ver más abajo).
+
+**"Descargar capas"** ofrece las geometrías en un `.zip`, como KML (Google
+Earth) o Shapefile (QGIS/ArcGIS): una capa por cruce con resultados más el
+área de estudio, en WGS 84 (`exportar.construir_capas_zip()`). Solo lleva
+los campos estandarizados de cada cruce (nombre, categoría, distrito…), con
+nombres de 10 caracteres o menos para el `.dbf`. Como un Shapefile admite un
+solo tipo de geometría, una capa que mezcle puntos, líneas y polígonos (p.
+ej. un KML exportado desde CAD) se separa en `_puntos`, `_lineas` y
+`_poligonos`. El `.zip` se arma recién al hacer clic, no en cada recarga.
 
 ## 6. Diferencias conocidas frente a la versión R
 

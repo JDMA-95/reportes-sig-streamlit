@@ -1,10 +1,24 @@
 [theme]
 base = "light"
 primaryColor = "#1AAFE2"
-backgroundColor = "#F5F7F8"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF2F4"
+textColor = "#1E2A33"
+linkColor = "#0B7FA6"
+borderColor = "#D5DCE0"
+dataframeBorderColor = "#D5DCE0"
+dataframeHeaderBackgroundColor = "#EEF2F4"
+baseRadius = "4px"
+buttonRadius = "4px"
+font = "Barlow:https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "'Barlow Semi Condensed':https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap, sans-serif"
+
+[theme.sidebar]
+backgroundColor = "#EEF2F4"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#101820"
-font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
 
 [server]
 headless = true
